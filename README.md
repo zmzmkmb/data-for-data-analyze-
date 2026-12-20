@@ -110,12 +110,15 @@ data-for-data-analyze-/
 │   └── taxonomy.json          # 分类规则说明
 ├── scripts/
 │   └── filter_by_tags.py      # 多维度交叉筛选 & 去重导出脚本
-├── by_method/                 # 按分析/建模方法（gzip 压缩分片，单文件 ≤ 54 MB）
-├── by_special/                # 按高价值专项子集
-├── by_data_format/            # （视仓库体积策略按需上传）
-├── by_ability/                # （视仓库体积策略按需上传）
-└── by_difficulty_quality/     # （视仓库体积策略按需上传）
+├── by_method/                 # [main 分支] 按分析/建模方法（gzip 压缩分片，603 MB）
+├── by_special/                # [main 分支] 按高价值专项子集（823 MB）
+└── Releases (v1.0-full-views) # [GitHub Releases] 其余三个完整维度归档包（不占 Git 历史体积）
+    ├── by_data_format.tar     # (~899 MB) csv / xlsx / sqlite_db / json / md_txt / multi_file / unknown
+    ├── by_ability.tar         # (~1.1 GB) 复用官方 evaluation.ability 标签
+    └── by_difficulty_quality.tar # (~1.2 GB) difficulty / quality / turns_bucket
 ```
+
+> **下载其余三个维度归档包**：前往 [Releases `v1.0-full-views`](https://github.com/zmzmkmb/data-for-data-analyze-/releases/tag/v1.0-full-views) 下载对应 `.tar` 文件后执行 `tar -xf <name>.tar` 解压即可。
 
 ### 快速筛选示例
 
