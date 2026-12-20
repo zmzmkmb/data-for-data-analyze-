@@ -1,0 +1,90 @@
+{
+  "total_unique_samples": 41300,
+  "id_counts": {
+    "by_method_ids": {
+      "anomaly_detection": 2653,
+      "classification": 3215,
+      "clustering_dimred": 5418,
+      "eda_descriptive": 24271,
+      "regression": 6301,
+      "statistical_testing": 11423,
+      "time_series": 3024
+    },
+    "by_special_ids": {
+      "constrained_report": 7094,
+      "explicit_task": 19375,
+      "has_debug_recovery": 20861,
+      "has_ground_truth": 15066,
+      "open_ended_research": 14831,
+      "prompt_classification": 1993,
+      "prompt_regression": 3160
+    },
+    "by_data_format_ids": {
+      "csv": 28685,
+      "json": 7514,
+      "md_txt": 2736,
+      "multi_file": 33073,
+      "sqlite_db": 2538,
+      "unknown": 2085,
+      "xlsx": 14491
+    },
+    "by_ability_ids": {
+      "code_generation": 13525,
+      "data_analysis": 13384,
+      "data_insight": 10839,
+      "data_integration": 1,
+      "data_modeling": 12259,
+      "data_preparation": 13520,
+      "data_validation": 12,
+      "data_visualization": 7402,
+      "instruction_following": 13220,
+      "numerical_calculation": 7164,
+      "reasoning": 13303,
+      "structural_understanding": 12604,
+      "unlabeled": 27774
+    },
+    "by_difficulty_quality_ids": {
+      "difficulty_2": 7,
+      "difficulty_3": 544,
+      "difficulty_4": 12327,
+      "difficulty_5": 648,
+      "difficulty_unknown": 27774,
+      "quality_3": 21,
+      "quality_4": 898,
+      "quality_5": 12607,
+      "quality_unknown": 27774,
+      "turns_long_8_plus": 8632,
+      "turns_medium_4_7": 13696,
+      "turns_short_1_3": 18972
+    }
+  },
+  "curated_intersections": {
+    "prompt_classification_AND_has_debug_recovery": 1252,
+    "prompt_regression_AND_has_debug_recovery": 2186,
+    "prompt_classification_AND_has_ground_truth": 266,
+    "prompt_regression_AND_has_ground_truth": 77,
+    "classification_AND_regression": 701,
+    "classification_AND_turns_long_8_plus": 921,
+    "regression_AND_turns_long_8_plus": 1013,
+    "has_debug_recovery_AND_has_ground_truth": 0,
+    "open_ended_research_AND_has_debug_recovery": 519,
+    "sqlite_db_AND_has_ground_truth": 1698
+  },
+  "top_multi_method_combos": {
+    "regression + statistical_testing": 1826,
+    "clustering_dimred + statistical_testing": 731,
+    "clustering_dimred + regression + statistical_testing": 687,
+    "classification + statistical_testing": 622,
+    "statistical_testing + time_series": 371,
+    "anomaly_detection + clustering_dimred + regression + statistical_testing": 358,
+    "regression + statistical_testing + time_series": 348,
+    "classification + clustering_dimred + statistical_testing": 300,
+    "clustering_dimred + regression": 291,
+    "anomaly_detection + regression + statistical_testing": 290,
+    "clustering_dimred + regression + statistical_testing + time_series": 246,
+    "classification + clustering_dimred": 206,
+    "clustering_dimred + statistical_testing + time_series": 206,
+    "clustering_dimred + time_series": 198,
+    "anomaly_detection + statistical_testing": 189
+  }
+}
