@@ -1,0 +1,84 @@
+{
+  "total_samples": 41300,
+  "by_source_file": {
+    "rl/reseach.parquet": 9246,
+    "interation/research_report_generation_4327.json": 4327,
+    "interation/data_analysis_3936.json": 3936,
+    "rl/datatask.parquet": 3852,
+    "interation/data_pipeline_3601.json": 3601,
+    "interation/research_other_3505.json": 3505,
+    "interation/data_preparation_3311.json": 3311,
+    "rl/qa.parquet": 2000,
+    "interation/data_cleaning_1616.json": 1616,
+    "interation/research_data_insight_1351.json": 1351,
+    "interation/research_data_analysis_1339.json": 1339,
+    "interation/data_insight_1062.json": 1062,
+    "interation/research_xlsx_848.json": 848,
+    "interation/research_database_818.json": 818,
+    "interation/research_data_preparation_488.json": 488
+  },
+  "by_method": {
+    "eda_descriptive": 24271,
+    "statistical_testing": 11423,
+    "regression": 6301,
+    "clustering_dimred": 5418,
+    "classification": 3215,
+    "time_series": 3024,
+    "anomaly_detection": 2653
+  },
+  "by_method_in_prompt": {
+    "regression": 3160,
+    "classification": 1993
+  },
+  "by_ability": {
+    "unlabeled": 27774,
+    "code_generation": 13525,
+    "data_preparation": 13520,
+    "data_analysis": 13384,
+    "reasoning": 13303,
+    "instruction_following": 13220,
+    "structural_understanding": 12604,
+    "data_modeling": 12259,
+    "data_insight": 10839,
+    "data_visualization": 7402,
+    "numerical_calculation": 7164,
+    "data_validation": 12,
+    "data_integration": 1
+  },
+  "by_data_format": {
+    "multi_file": 33073,
+    "csv": 28685,
+    "xlsx": 14491,
+    "json": 7514,
+    "md_txt": 2736,
+    "sqlite_db": 2538,
+    "unknown": 2085
+  },
+  "by_difficulty": {
+    "difficulty_unknown": 27774,
+    "difficulty_4": 12327,
+    "difficulty_5": 648,
+    "difficulty_3": 544,
+    "difficulty_2": 7
+  },
+  "by_quality": {
+    "quality_unknown": 27774,
+    "quality_5": 12607,
+    "quality_4": 898,
+    "quality_3": 21
+  },
+  "by_turns_bucket": {
+    "turns_short_1_3": 18972,
+    "turns_medium_4_7": 13696,
+    "turns_long_8_plus": 8632
+  },
+  "by_special": {
+    "has_debug_recovery": 20861,
+    "explicit_task": 19375,
+    "has_ground_truth": 15066,
+    "open_ended_research": 14831,
+    "constrained_report": 7094,
+    "prompt_regression": 3160,
+    "prompt_classification": 1993
+  }
+}

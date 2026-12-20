@@ -1,0 +1,46 @@
+{
+  "source_dataset": "RUC-DataLab/DataScience-Instruct-500K",
+  "paper": "DeepAnalyze: Agentic Large Language Models for Autonomous Data Science (arXiv:2510.16872)",
+  "dimensions": {
+    "by_method": [
+      "classification",
+      "regression",
+      "clustering_dimred",
+      "anomaly_detection",
+      "time_series",
+      "statistical_testing",
+      "eda_descriptive"
+    ],
+    "by_ability": "Reused directly from official evaluation.ability multi-labels",
+    "by_data_format": [
+      "csv",
+      "xlsx",
+      "sqlite_db",
+      "json",
+      "md_txt",
+      "multi_file",
+      "unknown"
+    ],
+    "by_difficulty_quality": [
+      "difficulty_1..5/unknown",
+      "quality_1..5/unknown",
+      "turns_short_1_3",
+      "turns_medium_4_7",
+      "turns_long_8_plus"
+    ],
+    "by_special": [
+      "has_debug_recovery",
+      "has_ground_truth",
+      "prompt_classification",
+      "prompt_regression",
+      "explicit_task",
+      "constrained_report",
+      "open_ended_research"
+    ]
+  },
+  "notes": {
+    "logistic_regression": "Explicitly classified as 'classification' and stripped before 'regression' matching to avoid false positives.",
+    "sharding": "All subset files are gzip-compressed JSONL (.jsonl.gz) and auto-sharded below 35 MB to comply with GitHub 100 MB file limit.",
+    "deduplication": "Samples may appear in multiple dimension folders intentionally; use metadata/index.csv sample_id for unique counting."
+  }
+}
