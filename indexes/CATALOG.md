@@ -16,6 +16,23 @@ gh release download v1.0-full-views --repo zmzmkmb/data-for-data-analyze- -p by_
 tar -xf by_data_format.tar
 ```
 
+## 1.5 GitHub Releases (`v1.0-raw-data`) 原始数据文件
+
+完整镜像自 `RL/data.zip`（总字节数 `3,245,771,309` / **3.02 GiB**，解压后 **11.18 GB**，含 **40,270 个原始文件**）：
+- `data/files/<workspace_id>/` 与 `data/bird/`
+- 文件类型：`.xlsx` (7,557)、`.csv` (7,554)、`.json` (7,076)、`.md` (7,076)、`.tex` (7,075)、`.db` (3,871)、`.sqlite` (61)
+
+| 资产 | 大小 | 说明 |
+| :--- | ---: | :--- |
+| `data.zip.part_01` ~ `data.zip.part_15` | 各 `200.00 MiB` | `RL/data.zip` 分片 |
+| `data.zip.part_16` | `95.41 MiB` | `RL/data.zip` 末尾分片 |
+| `SHA256SUMS.txt` | `407 B` | 完整包及全部 16 个分片的 SHA-256 校验和 |
+
+```bash
+gh release download v1.0-raw-data --repo zmzmkmb/data-for-data-analyze- -D raw_data
+cd raw_data && cat data.zip.part_* > data.zip && shasum -a 256 -c SHA256SUMS.txt && unzip data.zip
+```
+
 ## 2. `main` 分支分片文件清单
 
 ### 2.1 `by_method/`（分析与建模方法，全量 7 类） — 合计 **596.2 MB**（19 个分片）

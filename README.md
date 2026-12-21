@@ -7,10 +7,10 @@
 [![Samples](https://img.shields.io/badge/Unique_Samples-41%2C300-2563eb?style=flat-square)](#一数据总览)
 [![Dimensions](https://img.shields.io/badge/Dimensions-5_Orthogonal-059669?style=flat-square)](#二五维度分类与核心统计)
 [![Source](https://img.shields.io/badge/Source-DeepAnalyze_/_DataScience--Instruct--500K-orange?style=flat-square)](https://huggingface.co/datasets/RUC-DataLab/DataScience-Instruct-500K)
-[![Release](https://img.shields.io/badge/Releases-v1.0--full--views-7c3aed?style=flat-square)](https://github.com/zmzmkmb/data-for-data-analyze-/releases/tag/v1.0-full-views)
+[![Release](https://img.shields.io/badge/Releases-v1.0--full--views_%7C_v1.0--raw--data-7c3aed?style=flat-square)](https://github.com/zmzmkmb/data-for-data-analyze-/releases)
 [![Paper](https://img.shields.io/badge/Paper-arXiv%3A2510.16872-b31b1b?style=flat-square)](https://arxiv.org/abs/2510.16872)
 
-[数据索引目录](./indexes/README.md) · [完整分片清单](./indexes/CATALOG.md) · [交叉统计报告](./indexes/CROSS_STATS.md) · [Releases 下载](https://github.com/zmzmkmb/data-for-data-analyze-/releases/tag/v1.0-full-views)
+[数据索引目录](./indexes/README.md) · [完整分片清单](./indexes/CATALOG.md) · [交叉统计报告](./indexes/CROSS_STATS.md) · [多维视图 Releases](https://github.com/zmzmkmb/data-for-data-analyze-/releases/tag/v1.0-full-views) · [原始数据 Releases](https://github.com/zmzmkmb/data-for-data-analyze-/releases/tag/v1.0-raw-data)
 
 </div>
 
@@ -26,6 +26,7 @@ flowchart LR
     C --> D
     D --> E["main 分支<br/>by_method/ + by_special/<br/>metadata/ + indexes/ + scripts/"]
     D --> F["Releases v1.0-full-views<br/>by_data_format.tar<br/>by_ability.tar<br/>by_difficulty_quality.tar"]
+    A --> G["Releases v1.0-raw-data<br/>RL/data.zip (16 分片, 3.02 GiB)<br/>40,270 个原始表格/DB/JSON"]
 ```
 
 > **关于重复存储与唯一计数**：允许同一条样本同时出现在多个维度目录下以方便按需直接取用。需要严格去重计数或做集合交叉筛选时，请使用 [`metadata/index.csv`](./metadata/index.csv) 的 `sample_id`、[`indexes/`](./indexes/README.md) 中的 ID 列表，或运行 [`scripts/filter_by_tags.py`](./scripts/filter_by_tags.py)。
@@ -55,7 +56,10 @@ flowchart LR
 - **唯一样本总数**：`41,300`
 - **交互轨迹来源（`interation/`，12 个 JSON 文件）**：**26,202 条**完整 `<Analyze>` → `<Code>` → `<Execute>` → `<Understand>` → `<Answer>` 多轮轨迹（其中 13,526 条自带官方 `evaluation` 的 `difficulty` / `quality` / `ability` 标签）。
 - **强化学习任务来源（`RL/`，3 个 Parquet 文件）**：**15,098 条**（`reseach.parquet`: 9,246、`datatask.parquet`: 3,852、`qa.parquet`: 2,000），其中 **15,066 条**自带 `ground_truth` / `reward_spec` 与 `workspace_id`。
-- **未收录内容**：未包含原仓库 3.10 GB 的 `RL/data.zip` 外部原始数据文件以及两个重复合并大 JSON。
+- **原始数据文件（[Releases `v1.0-raw-data`](https://github.com/zmzmkmb/data-for-data-analyze-/releases/tag/v1.0-raw-data)）**：已完整镜像原仓库 `RL/data.zip`（**3.02 GiB**，切成 **16 个 ≤200 MiB 分片** + `SHA256SUMS.txt`，解压后 **11.18 GB / 40,270 个文件**）：
+  - 目录：`data/files/<workspace_id>/`（按工作区编号存放）与 `data/bird/`（BIRD 数据库）
+  - 类型统计：`.xlsx` (7,557) / `.csv` (7,554) / `.json` (7,076) / `.md` (7,076) / `.tex` (7,075) / `.db` (3,871) / `.sqlite` (61)
+- **未收录内容**：原仓库根目录两个重复合并大 JSON（`single_ability_finetuning.json`、`multi_ability_agentic_training.json`）。
 
 <details>
 <summary><b>展开查看全部 15 个来源文件样本数明细</b></summary>
@@ -191,11 +195,19 @@ print("明确要求分类且带标准答案:", len(df[
 ]))
 ```
 
-### 4. 下载 Releases 归档包（其余三个维度）
+### 4. 下载 Releases 归档包（其余三个维度 & 原始数据 `RL/data.zip`）
 
 ```bash
+# 下载其余三个维度视图归档包
 gh release download v1.0-full-views --repo zmzmkmb/data-for-data-analyze- -p by_data_format.tar
 tar -xf by_data_format.tar
+
+# 下载并合并校验原始数据 RL/data.zip（16 个分片，解压后 11.18 GB / 40,270 个文件）
+gh release download v1.0-raw-data --repo zmzmkmb/data-for-data-analyze- -D raw_data
+cd raw_data
+cat data.zip.part_* > data.zip
+shasum -a 256 -c SHA256SUMS.txt   # Linux 可用 sha256sum -c
+unzip data.zip
 ```
 
 ---
