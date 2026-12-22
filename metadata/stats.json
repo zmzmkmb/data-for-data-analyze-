@@ -1,34 +1,38 @@
 {
   "total_samples": 41300,
+  "unique_sample_ids": 41300,
   "by_source_file": {
-    "rl/reseach.parquet": 9246,
-    "interation/research_report_generation_4327.json": 4327,
+    "RL/datatask.parquet": 3852,
+    "RL/qa.parquet": 2000,
+    "RL/reseach.parquet": 9246,
     "interation/data_analysis_3936.json": 3936,
-    "rl/datatask.parquet": 3852,
-    "interation/data_pipeline_3601.json": 3601,
-    "interation/research_other_3505.json": 3505,
-    "interation/data_preparation_3311.json": 3311,
-    "rl/qa.parquet": 2000,
     "interation/data_cleaning_1616.json": 1616,
-    "interation/research_data_insight_1351.json": 1351,
-    "interation/research_data_analysis_1339.json": 1339,
     "interation/data_insight_1062.json": 1062,
-    "interation/research_xlsx_848.json": 848,
+    "interation/data_pipeline_3601.json": 3601,
+    "interation/data_preparation_3311.json": 3311,
+    "interation/research_data_analysis_1339.json": 1339,
+    "interation/research_data_insight_1351.json": 1351,
+    "interation/research_data_preparation_488.json": 488,
     "interation/research_database_818.json": 818,
-    "interation/research_data_preparation_488.json": 488
+    "interation/research_other_3505.json": 3505,
+    "interation/research_report_generation_4327.json": 4327,
+    "interation/research_xlsx_848.json": 848
   },
+  "has_verifiable_gt": 5836,
   "by_method": {
-    "eda_descriptive": 24271,
-    "statistical_testing": 11423,
-    "regression": 6301,
-    "clustering_dimred": 5418,
-    "classification": 3215,
-    "time_series": 3024,
-    "anomaly_detection": 2653
+    "eda_stats": 26091,
+    "visualization": 21729,
+    "statistical_testing": 10494,
+    "regression": 5072,
+    "clustering_dimred": 4068,
+    "classification": 2260,
+    "sql_db": 1917,
+    "anomaly_detection": 1574,
+    "time_series": 1476
   },
   "by_method_in_prompt": {
-    "regression": 3160,
-    "classification": 1993
+    "regression": 3212,
+    "classification": 1366
   },
   "by_ability": {
     "unlabeled": 27774,
@@ -46,39 +50,42 @@
     "data_integration": 1
   },
   "by_data_format": {
-    "multi_file": 33073,
-    "csv": 28685,
-    "xlsx": 14491,
-    "json": 7514,
-    "md_txt": 2736,
-    "sqlite_db": 2538,
-    "unknown": 2085
+    "multi_file": 33048,
+    "csv": 26884,
+    "xlsx": 14238,
+    "json": 7212,
+    "sqlite_db": 2517,
+    "unknown": 2371,
+    "md_txt": 748,
+    "parquet": 1
   },
   "by_difficulty": {
-    "difficulty_unknown": 27774,
+    "difficulty_2": 7,
+    "difficulty_3": 544,
     "difficulty_4": 12327,
     "difficulty_5": 648,
-    "difficulty_3": 544,
-    "difficulty_2": 7
+    "difficulty_unknown": 27774
   },
   "by_quality": {
-    "quality_unknown": 27774,
-    "quality_5": 12607,
+    "quality_3": 21,
     "quality_4": 898,
-    "quality_3": 21
+    "quality_5": 12607,
+    "quality_unknown": 27774
   },
   "by_turns_bucket": {
-    "turns_short_1_3": 18972,
-    "turns_medium_4_7": 13696,
-    "turns_long_8_plus": 8632
+    "turns_0_no_code": 11246,
+    "turns_1_3": 7730,
+    "turns_4_7": 13701,
+    "turns_8_plus": 8623
   },
   "by_special": {
-    "has_debug_recovery": 20861,
-    "explicit_task": 19375,
+    "has_debug_recovery": 20854,
+    "open_ended_research": 20650,
+    "explicit_task": 17378,
     "has_ground_truth": 15066,
-    "open_ended_research": 14831,
-    "constrained_report": 7094,
-    "prompt_regression": 3160,
-    "prompt_classification": 1993
-  }
+    "prompt_regression": 3212,
+    "prompt_classification": 1366,
+    "constrained_report": 1272
+  },
+  "reasoning_release_samples": 437398
 }

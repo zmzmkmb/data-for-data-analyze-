@@ -1,89 +1,109 @@
-# 完整数据目录与分片清单（CATALOG）
+# 完整数据目录与分片清单（CATALOG - v2.0 修复版）
 
-列出本仓库 **`main` 分支**与 **GitHub Releases (`v1.0-full-views`)** 中的全部数据文件、精确体积及获取方式。
+## 1. GitHub Releases (`v2.0-full-views`) 归档包
 
-## 1. GitHub Releases (`v1.0-full-views`) 归档包
-
-| 文件名 | 精确大小 | 包含内容 | 直接下载链接 |
-| :--- | ---: | :--- | :--- |
-| `by_ability.tar` | 1129.66 MB | 复用官方 `evaluation.ability` 全部能力子集 | [下载](https://github.com/zmzmkmb/data-for-data-analyze-/releases/download/v1.0-full-views/by_ability.tar) |
-| `by_data_format.tar` | 899.53 MB | `csv` / `xlsx` / `sqlite_db` / `json` / `md_txt` / `multi_file` / `unknown` | [下载](https://github.com/zmzmkmb/data-for-data-analyze-/releases/download/v1.0-full-views/by_data_format.tar) |
-| `by_difficulty_quality.tar` | 1194.85 MB | `difficulty_*` / `quality_*` / `turns_*` | [下载](https://github.com/zmzmkmb/data-for-data-analyze-/releases/download/v1.0-full-views/by_difficulty_quality.tar) |
-
-```bash
-# 示例：下载并解压格式维度归档包
-gh release download v1.0-full-views --repo zmzmkmb/data-for-data-analyze- -p by_data_format.tar
-tar -xf by_data_format.tar
-```
-
-## 1.5 GitHub Releases (`v1.0-raw-data`) 原始数据文件
-
-完整镜像自 `RL/data.zip`（总字节数 `3,245,771,309` / **3.02 GiB**，解压后 **11.18 GB**，含 **40,270 个原始文件**）：
-- `data/files/<workspace_id>/` 与 `data/bird/`
-- 文件类型：`.xlsx` (7,557)、`.csv` (7,554)、`.json` (7,076)、`.md` (7,076)、`.tex` (7,075)、`.db` (3,871)、`.sqlite` (61)
-
-| 资产 | 大小 | 说明 |
+| 文件名 | 精确大小 | 说明 |
 | :--- | ---: | :--- |
-| `data.zip.part_01` ~ `data.zip.part_15` | 各 `200.00 MiB` | `RL/data.zip` 分片 |
-| `data.zip.part_16` | `95.41 MiB` | `RL/data.zip` 末尾分片 |
-| `SHA256SUMS.txt` | `407 B` | 完整包及全部 16 个分片的 SHA-256 校验和 |
+| `by_data_format.tar` | 1002.29 MiB | 41,300 唯一样本对应维度切片 |
+| `by_ability.tar` | 1347.91 MiB | 41,300 唯一样本对应维度切片 |
+| `by_difficulty_quality.tar` | 1397.50 MiB | 41,300 唯一样本对应维度切片 |
 
-```bash
-gh release download v1.0-raw-data --repo zmzmkmb/data-for-data-analyze- -D raw_data
-cd raw_data && cat data.zip.part_* > data.zip && shasum -a 256 -c SHA256SUMS.txt && unzip data.zip
-```
+## 2. GitHub Releases (`v2.0-reasoning`) Stage-1 单能力微调数据集（437,398 条）
 
-## 2. `main` 分支分片文件清单
+| 文件名 | 精确大小 | 说明 |
+| :--- | ---: | :--- |
+| `reasoning_ds_337k.tar` | 871.06 MiB | 9 个 DS 推理 Parquet（337,400 条） |
+| `reasoning_general_100k.tar` | 1022.41 MiB | 5 个通用推理 Parquet（99,998 条） |
+| `reasoning_manifest.parquet` | 16.68 MiB | Stage-1 437,398 条轻量级索引与标签表 |
 
-### 2.1 `by_method/`（分析与建模方法，全量 7 类） — 合计 **596.2 MB**（19 个分片）
+## 3. GitHub Releases (`v1.0-raw-data`) 原始工作区镜像
 
-| 文件路径 | 大小 |
-| :--- | ---: |
-| [`by_method/anomaly_detection.jsonl.gz`](../by_method/anomaly_detection.jsonl.gz) | 27.13 MB |
-| [`by_method/classification_part_001.jsonl.gz`](../by_method/classification_part_001.jsonl.gz) | 37.84 MB |
-| [`by_method/classification_part_002.jsonl.gz`](../by_method/classification_part_002.jsonl.gz) | 0.25 MB |
-| [`by_method/clustering_dimred_part_001.jsonl.gz`](../by_method/clustering_dimred_part_001.jsonl.gz) | 37.81 MB |
-| [`by_method/clustering_dimred_part_002.jsonl.gz`](../by_method/clustering_dimred_part_002.jsonl.gz) | 38.04 MB |
-| [`by_method/eda_descriptive_part_001.jsonl.gz`](../by_method/eda_descriptive_part_001.jsonl.gz) | 37.87 MB |
-| [`by_method/eda_descriptive_part_002.jsonl.gz`](../by_method/eda_descriptive_part_002.jsonl.gz) | 37.36 MB |
-| [`by_method/eda_descriptive_part_003.jsonl.gz`](../by_method/eda_descriptive_part_003.jsonl.gz) | 43.76 MB |
-| [`by_method/eda_descriptive_part_004.jsonl.gz`](../by_method/eda_descriptive_part_004.jsonl.gz) | 50.70 MB |
-| [`by_method/eda_descriptive_part_005.jsonl.gz`](../by_method/eda_descriptive_part_005.jsonl.gz) | 14.17 MB |
-| [`by_method/regression_part_001.jsonl.gz`](../by_method/regression_part_001.jsonl.gz) | 38.36 MB |
-| [`by_method/regression_part_002.jsonl.gz`](../by_method/regression_part_002.jsonl.gz) | 38.46 MB |
-| [`by_method/regression_part_003.jsonl.gz`](../by_method/regression_part_003.jsonl.gz) | 2.92 MB |
-| [`by_method/statistical_testing_part_001.jsonl.gz`](../by_method/statistical_testing_part_001.jsonl.gz) | 38.95 MB |
-| [`by_method/statistical_testing_part_002.jsonl.gz`](../by_method/statistical_testing_part_002.jsonl.gz) | 36.87 MB |
-| [`by_method/statistical_testing_part_003.jsonl.gz`](../by_method/statistical_testing_part_003.jsonl.gz) | 39.27 MB |
-| [`by_method/statistical_testing_part_004.jsonl.gz`](../by_method/statistical_testing_part_004.jsonl.gz) | 32.66 MB |
-| [`by_method/time_series_part_001.jsonl.gz`](../by_method/time_series_part_001.jsonl.gz) | 37.77 MB |
-| [`by_method/time_series_part_002.jsonl.gz`](../by_method/time_series_part_002.jsonl.gz) | 6.00 MB |
+- `data.zip.part_01` ~ `data.zip.part_16`（总计 `3,245,771,309` 字节 / `3.02 GiB`，40,270 个原始文件）
+- `SHA256SUMS.txt`（`1,403 B`）
 
-### 2.2 `by_special/`（高价值专项评估子集，全量 7 类） — 合计 **811.5 MB**（23 个分片）
+## 3.5 元数据文件（`metadata/`）
+
+- [`metadata/index.csv`](../metadata/index.csv)（12.50 MiB，41,300 唯一样本总表）
+- [`metadata/workspace_index.parquet`](../metadata/workspace_index.parquet)（471.88 KiB，40,270 个工作区文件清单）
+- [`metadata/stats.json`](../metadata/stats.json) 与 [`metadata/taxonomy.json`](../metadata/taxonomy.json)
+
+## 4. `main` 分支 `by_method/`（37 个分片，合计 1101.54 MiB）
 
 | 文件路径 | 大小 |
 | :--- | ---: |
-| [`by_special/constrained_report_part_001.jsonl.gz`](../by_special/constrained_report_part_001.jsonl.gz) | 40.99 MB |
-| [`by_special/constrained_report_part_002.jsonl.gz`](../by_special/constrained_report_part_002.jsonl.gz) | 40.90 MB |
-| [`by_special/constrained_report_part_003.jsonl.gz`](../by_special/constrained_report_part_003.jsonl.gz) | 12.38 MB |
-| [`by_special/explicit_task_part_001.jsonl.gz`](../by_special/explicit_task_part_001.jsonl.gz) | 39.43 MB |
-| [`by_special/explicit_task_part_002.jsonl.gz`](../by_special/explicit_task_part_002.jsonl.gz) | 37.22 MB |
-| [`by_special/explicit_task_part_003.jsonl.gz`](../by_special/explicit_task_part_003.jsonl.gz) | 35.57 MB |
-| [`by_special/has_debug_recovery_part_001.jsonl.gz`](../by_special/has_debug_recovery_part_001.jsonl.gz) | 38.10 MB |
-| [`by_special/has_debug_recovery_part_002.jsonl.gz`](../by_special/has_debug_recovery_part_002.jsonl.gz) | 36.89 MB |
-| [`by_special/has_debug_recovery_part_003.jsonl.gz`](../by_special/has_debug_recovery_part_003.jsonl.gz) | 36.85 MB |
-| [`by_special/has_debug_recovery_part_004.jsonl.gz`](../by_special/has_debug_recovery_part_004.jsonl.gz) | 54.41 MB |
-| [`by_special/has_debug_recovery_part_005.jsonl.gz`](../by_special/has_debug_recovery_part_005.jsonl.gz) | 39.56 MB |
-| [`by_special/has_debug_recovery_part_006.jsonl.gz`](../by_special/has_debug_recovery_part_006.jsonl.gz) | 40.89 MB |
-| [`by_special/has_debug_recovery_part_007.jsonl.gz`](../by_special/has_debug_recovery_part_007.jsonl.gz) | 21.96 MB |
-| [`by_special/has_ground_truth_part_001.jsonl.gz`](../by_special/has_ground_truth_part_001.jsonl.gz) | 41.96 MB |
-| [`by_special/has_ground_truth_part_002.jsonl.gz`](../by_special/has_ground_truth_part_002.jsonl.gz) | 48.91 MB |
-| [`by_special/has_ground_truth_part_003.jsonl.gz`](../by_special/has_ground_truth_part_003.jsonl.gz) | 8.19 MB |
-| [`by_special/open_ended_research_part_001.jsonl.gz`](../by_special/open_ended_research_part_001.jsonl.gz) | 36.89 MB |
-| [`by_special/open_ended_research_part_002.jsonl.gz`](../by_special/open_ended_research_part_002.jsonl.gz) | 36.22 MB |
-| [`by_special/open_ended_research_part_003.jsonl.gz`](../by_special/open_ended_research_part_003.jsonl.gz) | 36.12 MB |
-| [`by_special/open_ended_research_part_004.jsonl.gz`](../by_special/open_ended_research_part_004.jsonl.gz) | 36.05 MB |
-| [`by_special/open_ended_research_part_005.jsonl.gz`](../by_special/open_ended_research_part_005.jsonl.gz) | 46.60 MB |
-| [`by_special/prompt_classification.jsonl.gz`](../by_special/prompt_classification.jsonl.gz) | 18.29 MB |
-| [`by_special/prompt_regression.jsonl.gz`](../by_special/prompt_regression.jsonl.gz) | 27.10 MB |
+| [`by_method/anomaly_detection.jsonl.gz`](../by_method/anomaly_detection.jsonl.gz) | 23.72 MiB |
+| [`by_method/classification_part_001.jsonl.gz`](../by_method/classification_part_001.jsonl.gz) | 32.33 MiB |
+| [`by_method/classification_part_002.jsonl.gz`](../by_method/classification_part_002.jsonl.gz) | 4.20 MiB |
+| [`by_method/clustering_dimred_part_001.jsonl.gz`](../by_method/clustering_dimred_part_001.jsonl.gz) | 30.79 MiB |
+| [`by_method/clustering_dimred_part_002.jsonl.gz`](../by_method/clustering_dimred_part_002.jsonl.gz) | 33.95 MiB |
+| [`by_method/clustering_dimred_part_003.jsonl.gz`](../by_method/clustering_dimred_part_003.jsonl.gz) | 7.17 MiB |
+| [`by_method/eda_stats_part_001.jsonl.gz`](../by_method/eda_stats_part_001.jsonl.gz) | 31.44 MiB |
+| [`by_method/eda_stats_part_002.jsonl.gz`](../by_method/eda_stats_part_002.jsonl.gz) | 31.56 MiB |
+| [`by_method/eda_stats_part_003.jsonl.gz`](../by_method/eda_stats_part_003.jsonl.gz) | 29.86 MiB |
+| [`by_method/eda_stats_part_004.jsonl.gz`](../by_method/eda_stats_part_004.jsonl.gz) | 33.65 MiB |
+| [`by_method/eda_stats_part_005.jsonl.gz`](../by_method/eda_stats_part_005.jsonl.gz) | 33.35 MiB |
+| [`by_method/eda_stats_part_006.jsonl.gz`](../by_method/eda_stats_part_006.jsonl.gz) | 34.59 MiB |
+| [`by_method/eda_stats_part_007.jsonl.gz`](../by_method/eda_stats_part_007.jsonl.gz) | 34.29 MiB |
+| [`by_method/eda_stats_part_008.jsonl.gz`](../by_method/eda_stats_part_008.jsonl.gz) | 33.87 MiB |
+| [`by_method/eda_stats_part_009.jsonl.gz`](../by_method/eda_stats_part_009.jsonl.gz) | 32.86 MiB |
+| [`by_method/eda_stats_part_010.jsonl.gz`](../by_method/eda_stats_part_010.jsonl.gz) | 31.78 MiB |
+| [`by_method/eda_stats_part_011.jsonl.gz`](../by_method/eda_stats_part_011.jsonl.gz) | 23.80 MiB |
+| [`by_method/regression_part_001.jsonl.gz`](../by_method/regression_part_001.jsonl.gz) | 31.11 MiB |
+| [`by_method/regression_part_002.jsonl.gz`](../by_method/regression_part_002.jsonl.gz) | 33.55 MiB |
+| [`by_method/regression_part_003.jsonl.gz`](../by_method/regression_part_003.jsonl.gz) | 15.04 MiB |
+| [`by_method/sql_db.jsonl.gz`](../by_method/sql_db.jsonl.gz) | 22.06 MiB |
+| [`by_method/statistical_testing_part_001.jsonl.gz`](../by_method/statistical_testing_part_001.jsonl.gz) | 31.72 MiB |
+| [`by_method/statistical_testing_part_002.jsonl.gz`](../by_method/statistical_testing_part_002.jsonl.gz) | 32.21 MiB |
+| [`by_method/statistical_testing_part_003.jsonl.gz`](../by_method/statistical_testing_part_003.jsonl.gz) | 33.29 MiB |
+| [`by_method/statistical_testing_part_004.jsonl.gz`](../by_method/statistical_testing_part_004.jsonl.gz) | 34.44 MiB |
+| [`by_method/statistical_testing_part_005.jsonl.gz`](../by_method/statistical_testing_part_005.jsonl.gz) | 32.55 MiB |
+| [`by_method/time_series.jsonl.gz`](../by_method/time_series.jsonl.gz) | 28.98 MiB |
+| [`by_method/visualization_part_001.jsonl.gz`](../by_method/visualization_part_001.jsonl.gz) | 31.44 MiB |
+| [`by_method/visualization_part_002.jsonl.gz`](../by_method/visualization_part_002.jsonl.gz) | 31.59 MiB |
+| [`by_method/visualization_part_003.jsonl.gz`](../by_method/visualization_part_003.jsonl.gz) | 28.90 MiB |
+| [`by_method/visualization_part_004.jsonl.gz`](../by_method/visualization_part_004.jsonl.gz) | 33.67 MiB |
+| [`by_method/visualization_part_005.jsonl.gz`](../by_method/visualization_part_005.jsonl.gz) | 33.32 MiB |
+| [`by_method/visualization_part_006.jsonl.gz`](../by_method/visualization_part_006.jsonl.gz) | 34.56 MiB |
+| [`by_method/visualization_part_007.jsonl.gz`](../by_method/visualization_part_007.jsonl.gz) | 34.24 MiB |
+| [`by_method/visualization_part_008.jsonl.gz`](../by_method/visualization_part_008.jsonl.gz) | 33.95 MiB |
+| [`by_method/visualization_part_009.jsonl.gz`](../by_method/visualization_part_009.jsonl.gz) | 32.71 MiB |
+| [`by_method/visualization_part_010.jsonl.gz`](../by_method/visualization_part_010.jsonl.gz) | 28.97 MiB |
 
+## 5. `main` 分支 `by_special/`（34 个分片，合计 935.29 MiB）
+
+| 文件路径 | 大小 |
+| :--- | ---: |
+| [`by_special/constrained_report.jsonl.gz`](../by_special/constrained_report.jsonl.gz) | 22.52 MiB |
+| [`by_special/explicit_task_part_001.jsonl.gz`](../by_special/explicit_task_part_001.jsonl.gz) | 34.04 MiB |
+| [`by_special/explicit_task_part_002.jsonl.gz`](../by_special/explicit_task_part_002.jsonl.gz) | 32.12 MiB |
+| [`by_special/explicit_task_part_003.jsonl.gz`](../by_special/explicit_task_part_003.jsonl.gz) | 32.04 MiB |
+| [`by_special/explicit_task_part_004.jsonl.gz`](../by_special/explicit_task_part_004.jsonl.gz) | 25.94 MiB |
+| [`by_special/explicit_task_part_005.jsonl.gz`](../by_special/explicit_task_part_005.jsonl.gz) | 3.78 MiB |
+| [`by_special/has_debug_recovery_part_001.jsonl.gz`](../by_special/has_debug_recovery_part_001.jsonl.gz) | 31.43 MiB |
+| [`by_special/has_debug_recovery_part_002.jsonl.gz`](../by_special/has_debug_recovery_part_002.jsonl.gz) | 31.55 MiB |
+| [`by_special/has_debug_recovery_part_003.jsonl.gz`](../by_special/has_debug_recovery_part_003.jsonl.gz) | 28.95 MiB |
+| [`by_special/has_debug_recovery_part_004.jsonl.gz`](../by_special/has_debug_recovery_part_004.jsonl.gz) | 33.62 MiB |
+| [`by_special/has_debug_recovery_part_005.jsonl.gz`](../by_special/has_debug_recovery_part_005.jsonl.gz) | 33.24 MiB |
+| [`by_special/has_debug_recovery_part_006.jsonl.gz`](../by_special/has_debug_recovery_part_006.jsonl.gz) | 34.58 MiB |
+| [`by_special/has_debug_recovery_part_007.jsonl.gz`](../by_special/has_debug_recovery_part_007.jsonl.gz) | 34.22 MiB |
+| [`by_special/has_debug_recovery_part_008.jsonl.gz`](../by_special/has_debug_recovery_part_008.jsonl.gz) | 33.63 MiB |
+| [`by_special/has_debug_recovery_part_009.jsonl.gz`](../by_special/has_debug_recovery_part_009.jsonl.gz) | 31.41 MiB |
+| [`by_special/has_debug_recovery_part_010.jsonl.gz`](../by_special/has_debug_recovery_part_010.jsonl.gz) | 27.01 MiB |
+| [`by_special/has_ground_truth_part_001.jsonl.gz`](../by_special/has_ground_truth_part_001.jsonl.gz) | 20.50 MiB |
+| [`by_special/has_ground_truth_part_002.jsonl.gz`](../by_special/has_ground_truth_part_002.jsonl.gz) | 25.97 MiB |
+| [`by_special/has_ground_truth_part_003.jsonl.gz`](../by_special/has_ground_truth_part_003.jsonl.gz) | 27.71 MiB |
+| [`by_special/has_ground_truth_part_004.jsonl.gz`](../by_special/has_ground_truth_part_004.jsonl.gz) | 24.25 MiB |
+| [`by_special/has_ground_truth_part_005.jsonl.gz`](../by_special/has_ground_truth_part_005.jsonl.gz) | 11.02 MiB |
+| [`by_special/open_ended_research_part_001.jsonl.gz`](../by_special/open_ended_research_part_001.jsonl.gz) | 31.44 MiB |
+| [`by_special/open_ended_research_part_002.jsonl.gz`](../by_special/open_ended_research_part_002.jsonl.gz) | 31.56 MiB |
+| [`by_special/open_ended_research_part_003.jsonl.gz`](../by_special/open_ended_research_part_003.jsonl.gz) | 28.87 MiB |
+| [`by_special/open_ended_research_part_004.jsonl.gz`](../by_special/open_ended_research_part_004.jsonl.gz) | 33.50 MiB |
+| [`by_special/open_ended_research_part_005.jsonl.gz`](../by_special/open_ended_research_part_005.jsonl.gz) | 33.45 MiB |
+| [`by_special/open_ended_research_part_006.jsonl.gz`](../by_special/open_ended_research_part_006.jsonl.gz) | 34.61 MiB |
+| [`by_special/open_ended_research_part_007.jsonl.gz`](../by_special/open_ended_research_part_007.jsonl.gz) | 32.65 MiB |
+| [`by_special/open_ended_research_part_008.jsonl.gz`](../by_special/open_ended_research_part_008.jsonl.gz) | 26.31 MiB |
+| [`by_special/open_ended_research_part_009.jsonl.gz`](../by_special/open_ended_research_part_009.jsonl.gz) | 27.35 MiB |
+| [`by_special/open_ended_research_part_010.jsonl.gz`](../by_special/open_ended_research_part_010.jsonl.gz) | 24.61 MiB |
+| [`by_special/open_ended_research_part_011.jsonl.gz`](../by_special/open_ended_research_part_011.jsonl.gz) | 2.32 MiB |
+| [`by_special/prompt_classification.jsonl.gz`](../by_special/prompt_classification.jsonl.gz) | 16.08 MiB |
+| [`by_special/prompt_regression.jsonl.gz`](../by_special/prompt_regression.jsonl.gz) | 33.01 MiB |

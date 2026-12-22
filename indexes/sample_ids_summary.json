@@ -1,90 +1,147 @@
 {
-  "total_unique_samples": 41300,
-  "id_counts": {
-    "by_method_ids": {
-      "anomaly_detection": 2653,
-      "classification": 3215,
-      "clustering_dimred": 5418,
-      "eda_descriptive": 24271,
-      "regression": 6301,
-      "statistical_testing": 11423,
-      "time_series": 3024
+  "method_x_special": {
+    "anomaly_detection": {
+      "constrained_report": 60,
+      "explicit_task": 723,
+      "has_debug_recovery": 1279,
+      "has_ground_truth": 3,
+      "open_ended_research": 791,
+      "prompt_classification": 65,
+      "prompt_regression": 337
     },
-    "by_special_ids": {
-      "constrained_report": 7094,
-      "explicit_task": 19375,
-      "has_debug_recovery": 20861,
-      "has_ground_truth": 15066,
-      "open_ended_research": 14831,
-      "prompt_classification": 1993,
-      "prompt_regression": 3160
+    "classification": {
+      "constrained_report": 70,
+      "explicit_task": 1162,
+      "has_debug_recovery": 2086,
+      "has_ground_truth": 0,
+      "open_ended_research": 1028,
+      "prompt_classification": 900,
+      "prompt_regression": 388
     },
-    "by_data_format_ids": {
-      "csv": 28685,
-      "json": 7514,
-      "md_txt": 2736,
-      "multi_file": 33073,
-      "sqlite_db": 2538,
-      "unknown": 2085,
-      "xlsx": 14491
+    "clustering_dimred": {
+      "constrained_report": 176,
+      "explicit_task": 1258,
+      "has_debug_recovery": 3708,
+      "has_ground_truth": 0,
+      "open_ended_research": 2634,
+      "prompt_classification": 178,
+      "prompt_regression": 592
     },
-    "by_ability_ids": {
-      "code_generation": 13525,
-      "data_analysis": 13384,
-      "data_insight": 10839,
-      "data_integration": 1,
-      "data_modeling": 12259,
-      "data_preparation": 13520,
-      "data_validation": 12,
-      "data_visualization": 7402,
-      "instruction_following": 13220,
-      "numerical_calculation": 7164,
-      "reasoning": 13303,
-      "structural_understanding": 12604,
-      "unlabeled": 27774
+    "eda_stats": {
+      "constrained_report": 1267,
+      "explicit_task": 13570,
+      "has_debug_recovery": 20072,
+      "has_ground_truth": 1240,
+      "open_ended_research": 11254,
+      "prompt_classification": 1304,
+      "prompt_regression": 3061
     },
-    "by_difficulty_quality_ids": {
-      "difficulty_2": 7,
-      "difficulty_3": 544,
-      "difficulty_4": 12327,
-      "difficulty_5": 648,
-      "difficulty_unknown": 27774,
-      "quality_3": 21,
-      "quality_4": 898,
-      "quality_5": 12607,
-      "quality_unknown": 27774,
-      "turns_long_8_plus": 8632,
-      "turns_medium_4_7": 13696,
-      "turns_short_1_3": 18972
+    "regression": {
+      "constrained_report": 193,
+      "explicit_task": 2384,
+      "has_debug_recovery": 4493,
+      "has_ground_truth": 0,
+      "open_ended_research": 2495,
+      "prompt_classification": 277,
+      "prompt_regression": 1985
+    },
+    "sql_db": {
+      "constrained_report": 1,
+      "explicit_task": 1097,
+      "has_debug_recovery": 801,
+      "has_ground_truth": 1080,
+      "open_ended_research": 819,
+      "prompt_classification": 0,
+      "prompt_regression": 0
+    },
+    "statistical_testing": {
+      "constrained_report": 675,
+      "explicit_task": 3847,
+      "has_debug_recovery": 8998,
+      "has_ground_truth": 2,
+      "open_ended_research": 5972,
+      "prompt_classification": 618,
+      "prompt_regression": 2020
+    },
+    "time_series": {
+      "constrained_report": 80,
+      "explicit_task": 223,
+      "has_debug_recovery": 1408,
+      "has_ground_truth": 0,
+      "open_ended_research": 1173,
+      "prompt_classification": 49,
+      "prompt_regression": 147
+    },
+    "visualization": {
+      "constrained_report": 1254,
+      "explicit_task": 9176,
+      "has_debug_recovery": 18153,
+      "has_ground_truth": 427,
+      "open_ended_research": 11299,
+      "prompt_classification": 1201,
+      "prompt_regression": 2798
     }
   },
-  "curated_intersections": {
-    "prompt_classification_AND_has_debug_recovery": 1252,
-    "prompt_regression_AND_has_debug_recovery": 2186,
-    "prompt_classification_AND_has_ground_truth": 266,
-    "prompt_regression_AND_has_ground_truth": 77,
-    "classification_AND_regression": 701,
-    "classification_AND_turns_long_8_plus": 921,
-    "regression_AND_turns_long_8_plus": 1013,
-    "has_debug_recovery_AND_has_ground_truth": 0,
-    "open_ended_research_AND_has_debug_recovery": 519,
-    "sqlite_db_AND_has_ground_truth": 1698
+  "method_x_turns": {
+    "anomaly_detection": {
+      "turns_0_no_code": 0,
+      "turns_1_3": 233,
+      "turns_4_7": 706,
+      "turns_8_plus": 635
+    },
+    "classification": {
+      "turns_0_no_code": 0,
+      "turns_1_3": 71,
+      "turns_4_7": 950,
+      "turns_8_plus": 1239
+    },
+    "clustering_dimred": {
+      "turns_0_no_code": 0,
+      "turns_1_3": 212,
+      "turns_4_7": 1693,
+      "turns_8_plus": 2163
+    },
+    "eda_stats": {
+      "turns_0_no_code": 0,
+      "turns_1_3": 4786,
+      "turns_4_7": 12830,
+      "turns_8_plus": 8475
+    },
+    "regression": {
+      "turns_0_no_code": 0,
+      "turns_1_3": 471,
+      "turns_4_7": 2320,
+      "turns_8_plus": 2281
+    },
+    "sql_db": {
+      "turns_0_no_code": 0,
+      "turns_1_3": 1003,
+      "turns_4_7": 446,
+      "turns_8_plus": 468
+    },
+    "statistical_testing": {
+      "turns_0_no_code": 0,
+      "turns_1_3": 1018,
+      "turns_4_7": 5260,
+      "turns_8_plus": 4216
+    },
+    "time_series": {
+      "turns_0_no_code": 0,
+      "turns_1_3": 21,
+      "turns_4_7": 594,
+      "turns_8_plus": 861
+    },
+    "visualization": {
+      "turns_0_no_code": 0,
+      "turns_1_3": 2321,
+      "turns_4_7": 11200,
+      "turns_8_plus": 8208
+    }
   },
-  "top_multi_method_combos": {
-    "regression + statistical_testing": 1826,
-    "clustering_dimred + statistical_testing": 731,
-    "clustering_dimred + regression + statistical_testing": 687,
-    "classification + statistical_testing": 622,
-    "statistical_testing + time_series": 371,
-    "anomaly_detection + clustering_dimred + regression + statistical_testing": 358,
-    "regression + statistical_testing + time_series": 348,
-    "classification + clustering_dimred + statistical_testing": 300,
-    "clustering_dimred + regression": 291,
-    "anomaly_detection + regression + statistical_testing": 290,
-    "clustering_dimred + regression + statistical_testing + time_series": 246,
-    "classification + clustering_dimred": 206,
-    "clustering_dimred + statistical_testing + time_series": 206,
-    "clustering_dimred + time_series": 198,
-    "anomaly_detection + statistical_testing": 189
+  "special_intersections": {
+    "open_ended_research__AND__has_debug_recovery": 11138,
+    "prompt_classification__AND__has_debug_recovery": 1131,
+    "prompt_regression__AND__has_debug_recovery": 2415,
+    "classification__AND__regression": 395
   }
 }

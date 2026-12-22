@@ -1,8 +1,10 @@
-.DS_Store
 __pycache__/
+*.pyc
+.DS_Store
 *.tmp
 *.log
-# 避免误推超体量本地副本（可按需解开注释分批上传）
+release_assets/
+# 避免误推解压后的 Release 分片副本
 by_ability/
 by_data_format/
 by_difficulty_quality/
